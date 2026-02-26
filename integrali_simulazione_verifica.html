@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Integrali guidati – Quinta superiore</title>
+
+  <!-- MathJax config: usa $...$ e $$...$$ -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        displayMath: [['$$','$$']]
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root{
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --ink: #1f2a37;
+      --muted: #51606f;
+
+      --mint: #dff5ee;
+      --lav:  #efe7ff;
+      --sand: #fff2d8;
+      --sky:  #e7f2ff;
+
+      --accent: #3b82f6;
+      --accent2:#10b981;
+
+      --border: #e5e7eb;
+      --shadow: 0 10px 25px rgba(31,42,55,.08);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 15% 10%, var(--mint), transparent 60%),
+                  radial-gradient(900px 500px at 85% 0%, var(--lav), transparent 55%),
+                  radial-gradient(900px 500px at 70% 95%, var(--sky), transparent 60%),
+                  var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    header{
+      max-width: 1100px;
+      margin: 34px auto 18px;
+      padding: 0 18px;
+    }
+
+    .title{
+      background: rgba(255,255,255,.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 18px;
+    }
+
+    h1{
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      letter-spacing: .2px;
+    }
+    .subtitle{
+      margin:0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    main{
+      max-width: 1100px;
+      margin: 0 auto 60px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .card{
+      background: rgba(255,255,255,.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .row{
+      display:flex;
+      gap: 12px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap: wrap;
+    }
+
+    .ex-id{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+      font-size: 1rem;
+    }
+    .badge{
+      display:inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .85rem;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .statement{
+      margin-top: 10px;
+      color: var(--ink);
+      font-size: 1.05rem;
+    }
+
+    .btnbar{
+      display:flex;
+      gap:10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    button{
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 9px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 650;
+      transition: transform .05s ease, background .2s ease, border-color .2s ease;
+      user-select:none;
+    }
+    button:hover{ background: #fbfdff; border-color: #d1d5db; }
+    button:active{ transform: translateY(1px); }
+
+    .btn-hint{ background: var(--sand); }
+    .btn-work{ background: var(--mint); }
+    .btn-sol { background: var(--sky); }
+    .btn-theory{ background: var(--lav); }
+
+    .panels{
+      margin-top: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .panel{
+      display:none;
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 12px 12px;
+      background: rgba(255,255,255,.72);
+    }
+
+    .panel h3{
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+
+    .muted{ color: var(--muted); }
+    ul{ margin: 8px 0 0 18px; }
+    .note{
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.65);
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .footer{
+      max-width:1100px;
+      margin: 0 auto;
+      padding: 0 18px 40px;
+      color: var(--muted);
+      font-size:.95rem;
+    }
+
+    .pill{
+      display:inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.7);
+      margin-right: 8px;
+      margin-top: 8px;
+    }
+	
+	/* --- extra per immagini esercizi (es. 278.png) --- */
+.figure{
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgba(255,255,255,.65);
+}
+.figure img{
+  width: 33%;
+  max-width: 640px;
+  display: block;
+  margin: 0 auto;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+.figure .cap{
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: .95rem;
+  text-align: center;
+}
+  </style>
+
+  <script>
+    function togglePanel(id){
+      const panel = document.getElementById(id);
+      const isOpen = panel.style.display === "block";
+      panel.style.display = isOpen ? "none" : "block";
+      // re-typeset MathJax in the opened panel
+      if(!isOpen && window.MathJax?.typesetPromise){
+        MathJax.typesetPromise([panel]);
+      }
+    }
+    function closeSiblings(prefix, keepId){
+      // optional helper if you want only one open at a time (currently not used)
+      document.querySelectorAll(`[id^="${prefix}"]`).forEach(el=>{
+        if(el.id !== keepId) el.style.display="none";
+      });
+    }
+  </script>
+</head>
+
+<body>
+  <header>
+    <div class="title">
+      <h1>Calcolo integrale – esercizi guidati (quinta superiore)</h1>
+      <p class="subtitle">
+        Per ogni esercizio hai 4 pulsanti: <b>Suggerimento</b> (come partire), <b>Svolgimento</b> (passo-passo),
+        <b>Soluzione</b> (risultato), <b>Teoria</b> (richiamo utile).<br/>
+        Obiettivo: capire <b>perché</b> si sceglie una tecnica (sostituzione, parti, integrali notevoli, potenze).
+      </p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 83 -->
+    <section class="card">
+      <div class="row">
+        <div class="ex-id"><span class="badge">83</span> Integrale definito</div>
+        <div class="muted">Tecnica: scomposizione + regole di potenza</div>
+      </div>
+
+      <div class="statement">
+        $$\int_{1}^{e}\frac{1-x}{x^2}\,dx$$
+      </div>
+
+      <div class="btnbar">
+        <button class="btn-hint" onclick="togglePanel('p83-h')">Suggerimento</button>
+        <button class="btn-work" onclick="togglePanel('p83-w')">Svolgimento</button>
+        <button class="btn-sol"  onclick="togglePanel('p83-s')">Soluzione</button>
+        <button class="btn-theory" onclick="togglePanel('p83-t')">Teoria</button>
+      </div>
+
+      <div class="panels">
+        <div class="panel" id="p83-h">
+          <h3>Suggerimento</h3>
+          <p>Prima <b>riscrivi</b> la funzione in forma di potenze di $x$:</p>
+          <p>$$\frac{1-x}{x^2}=\frac{1}{x^2}-\frac{x}{x^2}=x^{-2}-x^{-1}.$$</p>
+          <p>Poi integra termine a termine e applica gli estremi.</p>
+        </div>
+
+        <div class="panel" id="p83-w">
+          <h3>Svolgimento (passo-passo)</h3>
+          <ol>
+            <li>
+              Scomponi:
+              $$\frac{1-x}{x^2}=x^{-2}-x^{-1}.$$
+            </li>
+            <li>
+              Primitiva (regola: $\int x^n dx=\frac{x^{n+1}}{n+1}$ per $n\neq -1$ e $\int \frac{1}{x}dx=\ln|x|$):
+              $$\int (x^{-2}-x^{-1})dx=\int x^{-2}dx-\int x^{-1}dx.$$
+              $$\int x^{-2}dx=\frac{x^{-1}}{-1}=-\frac{1}{x},\qquad \int x^{-1}dx=\ln|x|.$$
+              Quindi una primitiva è:
+              $$F(x)=-\frac{1}{x}-\ln x.$$
+            </li>
+            <li>
+              Applica il teorema fondamentale:
+              $$\int_{1}^{e}\frac{1-x}{x^2}dx=F(e)-F(1).$$
+              Calcolo:
+              $$F(e)=-\frac{1}{e}-\ln e=-\frac{1}{e}-1,$$
+              $$F(1)=-1-\ln 1=-1-0=-1.$$
+              Differenza:
+              $$F(e)-F(1)=\left(-\frac{1}{e}-1\right)-(-1)=-\frac{1}{e}.$$
+            </li>
+          </ol>
+
+          <div class="note">
+            Errore tipico: dimenticare che $\ln e = 1$ oppure sbagliare il segno di $\int x^{-2}dx$ (che è $-\frac{1}{x}$).
+          </div>
+        </div>
+
+        <div class="panel" id="p83-s">
+          <h3>Soluzione</h3>
+          <p>$$\int_{1}^{e}\frac{1-x}{x^2}\,dx=-\frac{1}{e}.$$</p>
+        </div>
+
+        <div class="panel" id="p83-t">
+          <h3>Teoria (richiamo utile)</h3>
+          <ul>
+            <li><b>Algebra prima di integrare</b>: spesso conviene riscrivere come somma di potenze.</li>
+            <li>Regola potenze: $\int x^n dx=\frac{x^{n+1}}{n+1}+C$ ($n\neq -1$).</li>
+            <li>Caso speciale: $\int \frac{1}{x}dx=\ln|x|+C$.</li>
+            <li>Integrale definito: $\int_a^b f(x)dx = F(b)-F(a)$.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 84 -->
+    <section class="card">
+      <div class="row">
+        <div class="ex-id"><span class="badge">84</span> Integrale definito</div>
+        <div class="muted">Tecnica: sostituzione “derivata del denominatore”</div>
+      </div>
+
+      <div class="statement">
+        $$\int_{0}^{1}\frac{4x}{1+6x^2}\,dx$$
+      </div>
+
+      <div class="btnbar">
+        <button class="btn-hint" onclick="togglePanel('p84-h')">Suggerimento</button>
+        <button class="btn-work" onclick="togglePanel('p84-w')">Svolgimento</button>
+        <button class="btn-sol"  onclick="togglePanel('p84-s')">Soluzione</button>
+        <button class="btn-theory" onclick="togglePanel('p84-t')">Teoria</button>
+      </div>
+
+      <div class="panels">
+        <div class="panel" id="p84-h">
+          <h3>Suggerimento</h3>
+          <p>Vedi $1+6x^2$ al denominatore: la sua derivata è $12x$.</p>
+          <p>Prova la sostituzione $$u=1+6x^2 \quad\Rightarrow\quad du=12x\,dx.$$</p>
+        </div>
+
+        <div class="panel" id="p84-w">
+          <h3>Svolgimento (passo-passo)</h3>
+          <ol>
+            <li>
+              Sostituzione:
+              $$u=1+6x^2,\qquad du=12x\,dx \;\Rightarrow\; x\,dx=\frac{du}{12}.$$
+            </li>
+            <li>
+              Riscrivi l’integrale:
+              $$\int_0^1 \frac{4x}{1+6x^2}\,dx
+              =\int \frac{4}{u}\left(x\,dx\right)
+              =\int \frac{4}{u}\cdot\frac{du}{12}
+              =\frac{1}{3}\int \frac{1}{u}\,du.$$
+            </li>
+            <li>
+              Cambia anche gli estremi:
+              $$x=0 \Rightarrow u=1,\qquad x=1 \Rightarrow u=7.$$
+              Quindi:
+              $$\frac{1}{3}\int_{1}^{7}\frac{1}{u}\,du=\frac{1}{3}\left[\ln|u|\right]_{1}^{7}
+              =\frac{1}{3}(\ln 7-\ln 1)=\frac{1}{3}\ln 7.$$
+            </li>
+          </ol>
+
+          <div class="note">
+            Errore tipico: dimenticare di cambiare gli estremi dopo la sostituzione (oppure tornare a $x$).
+          </div>
+        </div>
+
+        <div class="panel" id="p84-s">
+          <h3>Soluzione</h3>
+          <p>$$\int_{0}^{1}\frac{4x}{1+6x^2}\,dx=\frac{1}{3}\ln 7.$$</p>
+        </div>
+
+        <div class="panel" id="p84-t">
+          <h3>Teoria (richiamo utile)</h3>
+          <ul>
+            <li>Quando trovi $\dfrac{f'(x)}{f(x)}$, pensa subito a $\ln|f(x)|$.</li>
+            <li>Schema: se $u=f(x)$, allora $\int \frac{f'(x)}{f(x)}dx=\ln|f(x)|+C$.</li>
+            <li>Negli integrali definiti puoi:
+              <ul>
+                <li>cambiare gli estremi in $u$ (metodo pulito), oppure</li>
+                <li>trovare la primitiva in $x$ e valutare.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 85 -->
+    <section class="card">
+      <div class="row">
+        <div class="ex-id"><span class="badge">85</span> Integrale definito</div>
+        <div class="muted">Tecnica: integrale notevole arctan + sostituzione</div>
+      </div>
+
+      <div class="statement">
+        $$\int_{0}^{\frac12}\frac{4}{1+4x^2}\,dx$$
+      </div>
+
+      <div class="btnbar">
+        <button class="btn-hint" onclick="togglePanel('p85-h')">Suggerimento</button>
+        <button class="btn-work" onclick="togglePanel('p85-w')">Svolgimento</button>
+        <button class="btn-sol"  onclick="togglePanel('p85-s')">Soluzione</button>
+        <button class="btn-theory" onclick="togglePanel('p85-t')">Teoria</button>
+      </div>
+
+      <div class="panels">
+        <div class="panel" id="p85-h">
+          <h3>Suggerimento</h3>
+          <p>Riconosci la forma $\dfrac{1}{1+u^2}$: fai $u=2x$.</p>
+          <p>Ricorda: $$\int \frac{1}{1+u^2}du=\arctan(u)+C.$$</p>
+        </div>
+
+        <div class="panel" id="p85-w">
+          <h3>Svolgimento (passo-passo)</h3>
+          <ol>
+            <li>
+              Sostituzione:
+              $$u=2x \Rightarrow du=2dx \Rightarrow dx=\frac{du}{2}.$$
+            </li>
+            <li>
+              Riscrivi:
+              $$\int_{0}^{1/2}\frac{4}{1+4x^2}dx=\int \frac{4}{1+u^2}\cdot \frac{du}{2}=2\int \frac{1}{1+u^2}du.$$
+            </li>
+            <li>
+              Estremi:
+              $$x=0 \Rightarrow u=0,\qquad x=\frac12 \Rightarrow u=1.$$
+              Quindi:
+              $$2\int_{0}^{1}\frac{1}{1+u^2}du = 2\left[\arctan(u)\right]_{0}^{1}
+              =2\left(\frac{\pi}{4}-0\right)=\frac{\pi}{2}.$$
+            </li>
+          </ol>
+
+          <div class="note">
+            Errore tipico: confondere $\arctan(u)$ con $\tan(u)$ oppure dimenticare il fattore 2 dovuto alla sostituzione.
+          </div>
+        </div>
+
+        <div class="panel" id="p85-s">
+          <h3>Soluzione</h3>
+          <p>$$\int_{0}^{\frac12}\frac{4}{1+4x^2}\,dx=\frac{\pi}{2}.$$</p>
+        </div>
+
+        <div class="panel" id="p85-t">
+          <h3>Teoria (richiamo utile)</h3>
+          <ul>
+            <li>Integrale notevole: $$\int\frac{1}{1+x^2}dx=\arctan(x)+C.$$</li>
+            <li>Se hai $$\int \frac{1}{1+(ax)^2}dx,$$ usa $u=ax$ per riportarti al notevole.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 86 -->
+    <section class="card">
+      <div class="row">
+        <div class="ex-id"><span class="badge">86</span> Integrale definito</div>
+        <div class="muted">Tecnica: sostituzione $u=x^4+1$</div>
+      </div>
+
+      <div class="statement">
+        $$\int_{0}^{1} x^3\,(x^4+1)^5\,dx$$
+      </div>
+
+      <div class="btnbar">
+        <button class="btn-hint" onclick="togglePanel('p86-h')">Suggerimento</button>
+        <button class="btn-work" onclick="togglePanel('p86-w')">Svolgimento</button>
+        <button class="btn-sol"  onclick="togglePanel('p86-s')">Soluzione</button>
+        <button class="btn-theory" onclick="togglePanel('p86-t')">Teoria</button>
+      </div>
+
+      <div class="panels">
+        <div class="panel" id="p86-h">
+          <h3>Suggerimento</h3>
+          <p>Vedi $(x^4+1)^5$ e accanto $x^3dx$: perfetto per $u=x^4+1$ perché $du=4x^3dx$.</p>
+        </div>
+
+        <div class="panel" id="p86-w">
+          <h3>Svolgimento (passo-passo)</h3>
+          <ol>
+            <li>
+              Sostituzione:
+              $$u=x^4+1,\qquad du=4x^3dx \Rightarrow x^3dx=\frac{du}{4}.$$
+            </li>
+            <li>
+              Cambia estremi:
+              $$x=0\Rightarrow u=1,\qquad x=1\Rightarrow u=2.$$
+            </li>
+            <li>
+              Riscrivi e integra:
+              $$\int_{0}^{1} x^3(x^4+1)^5dx=\int_{1}^{2} u^5\cdot\frac{du}{4}
+              =\frac14\int_{1}^{2}u^5du
+              =\frac14\left[\frac{u^6}{6}\right]_{1}^{2}.$$
+            </li>
+            <li>
+              Calcolo finale:
+              $$\frac{1}{24}(2^6-1^6)=\frac{1}{24}(64-1)=\frac{63}{24}=\frac{21}{8}.$$
+            </li>
+          </ol>
+
+          <div class="note">
+            Errore tipico: integrare $u^5$ come $u^5/5$ (sbagliato). Deve diventare $u^6/6$.
+          </div>
+        </div>
+
+        <div class="panel" id="p86-s">
+          <h3>Soluzione</h3>
+          <p>$$\int_{0}^{1} x^3\,(x^4+1)^5\,dx=\frac{21}{8}.$$</p>
+        </div>
+
+        <div class="panel" id="p86-t">
+          <h3>Teoria (richiamo utile)</h3>
+          <ul>
+            <li>Pattern “catena”:
+              $$\int g'(x)\,[g(x)]^n\,dx \quad\Rightarrow\quad \text{sostituzione } u=g(x).$$
+            </li>
+            <li>Qui $g(x)=x^4+1$ e $g'(x)=4x^3$ (quasi presente, manca solo un fattore costante).</li>
+            <li>Le costanti si “aggiustano” fuori: se $du=4x^3dx$, allora $x^3dx=\frac{du}{4}$.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 87 -->
+    <section class="card">
+      <div class="row">
+        <div class="ex-id"><span class="badge">87</span> Integrale definito</div>
+        <div class="muted">Tecnica: sostituzione $u=x^2-1$</div>
+      </div>
+
+      <div class="statement">
+        $$\int_{0}^{2} x\,(x^2-1)^3\,dx$$
+      </div>
+
+      <div class="btnbar">
+        <button class="btn-hint" onclick="togglePanel('p87-h')">Suggerimento</button>
+        <button class="btn-work" onclick="togglePanel('p87-w')">Svolgimento</button>
+        <button class="btn-sol"  onclick="togglePanel('p87-s')">Soluzione</button>
+        <button class="btn-theory" onclick="togglePanel('p87-t')">Teoria</button>
+      </div>
+
+      <div class="panels">
+        <div class="panel" id="p87-h">
+          <h3>Suggerimento</h3>
+          <p>È un classico: potenza $(x^2-1)^3$ e davanti c’è $x\,dx$.</p>
+          <p>Prova $$u=x^2-1,\quad du=2x\,dx.$$</p>
+        </div>
+
+        <div class="panel" id="p87-w">
+          <h3>Svolgimento (passo-passo)</h3>
+          <ol>
+            <li>
+              Sostituzione:
+              $$u=x^2-1,\qquad du=2x\,dx \Rightarrow x\,dx=\frac{du}{2}.$$
+            </li>
+            <li>
+              Estremi:
+              $$x=0 \Rightarrow u=-1,\qquad x=2 \Rightarrow u=3.$$
+            </li>
+            <li>
+              Riscrivi:
+              $$\int_{0}^{2} x(x^2-1)^3dx=\int_{-1}^{3} u^3\cdot\frac{du}{2}
+              =\frac12\int_{-1}^{3}u^3du.$$
+            </li>
+            <li>
+              Integra e valuta:
+              $$\frac12\left[\frac{u^4}{4}\right]_{-1}^{3}=\left[\frac{u^4}{8}\right]_{-1}^{3}
+              =\frac{3^4-(-1)^4}{8}=\frac{81-1}{8}=10.$$
+            </li>
+          </ol>
+
+          <div class="note">
+            Errore tipico: sbagliare $(-1)^4$ (è $+1$, non $-1$).
+          </div>
+        </div>
+
+        <div class="panel" id="p87-s">
+          <h3>Soluzione</h3>
+          <p>$$\int_{0}^{2} x\,(x^2-1)^3\,dx=10.$$</p>
+        </div>
+
+        <div class="panel" id="p87-t">
+          <h3>Teoria (richiamo utile)</h3>
+          <ul>
+            <li>Se hai $(\text{qualcosa})^n$ e vicino compare la derivata di “qualcosa”, usa la sostituzione.</li>
+            <li>In particolare: $x^2$ ha derivata $2x$, quindi spesso $x\,dx$ “chiama” $u=x^2+\cdots$.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 88 -->
+    <section class="card">
+      <div class="row">
+        <div class="ex-id"><span class="badge">88</span> Integrale definito</div>
+        <div class="muted">Tecnica: sostituzione + logaritmo</div>
+      </div>
+
+      <div class="statement">
+        $$\int_{-1}^{0}\frac{x^3}{x^4+1}\,dx$$
+      </div>
+
+      <div class="btnbar">
+        <button class="btn-hint" onclick="togglePanel('p88-h')">Suggerimento</button>
+        <button class="btn-work" onclick="togglePanel('p88-w')">Svolgimento</button>
+        <button class="btn-sol"  onclick="togglePanel('p88-s')">Soluzione</button>
+        <button class="btn-theory" onclick="togglePanel('p88-t')">Teoria</button>
+      </div>
+
+      <div class="panels">
+        <div class="panel" id="p88-h">
+          <h3>Suggerimento</h3>
+          <p>È della forma $\dfrac{f'(x)}{f(x)}$ con $f(x)=x^4+1$ perché $f'(x)=4x^3$.</p>
+          <p>Quindi $u=x^4+1$ porta a un $\ln u$.</p>
+        </div>
+
+        <div class="panel" id="p88-w">
+          <h3>Svolgimento (passo-passo)</h3>
+          <ol>
+            <li>
+              Sostituzione:
+              $$u=x^4+1,\qquad du=4x^3dx \Rightarrow x^3dx=\frac{du}{4}.$$
+            </li>
+            <li>
+              Estremi:
+              $$x=-1\Rightarrow u=2,\qquad x=0\Rightarrow u=1.$$
+            </li>
+            <li>
+              Riscrivi:
+              $$\int_{-1}^{0}\frac{x^3}{x^4+1}dx=\int_{2}^{1}\frac{1}{u}\cdot\frac{du}{4}
+              =\frac14\int_{2}^{1}\frac{1}{u}\,du.$$
+            </li>
+            <li>
+              Integra:
+              $$\frac14\left[\ln|u|\right]_{2}^{1}=\frac14(\ln 1-\ln 2)= -\frac14\ln 2.$$
+            </li>
+          </ol>
+
+          <div class="note">
+            Errore tipico: invertire gli estremi senza cambiare segno. Nota che qui l’integrale va da $u=2$ a $u=1$ (decrescente), quindi viene negativo.
+          </div>
+        </div>
+
+        <div class="panel" id="p88-s">
+          <h3>Soluzione</h3>
+          <p>$$\int_{-1}^{0}\frac{x^3}{x^4+1}\,dx=-\frac14\ln 2.$$</p>
+        </div>
+
+        <div class="panel" id="p88-t">
+          <h3>Teoria (richiamo utile)</h3>
+          <ul>
+            <li>Pattern fondamentale:
+              $$\int \frac{f'(x)}{f(x)}dx=\ln|f(x)|+C.$$
+            </li>
+            <li>Negli integrali definiti: cambia gli estremi in $u$ per evitare errori di segno.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 127 -->
+    <section class="card">
+      <div class="row">
+        <div class="ex-id"><span class="badge">127</span> Integrale definito</div>
+        <div class="muted">Tecnica: simmetria (pari/dispari) + integrazione per parti</div>
+      </div>
+
+      <div class="statement">
+        $$\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}} x\sin x\,dx$$
+      </div>
+
+      <div class="btnbar">
+        <button class="btn-hint" onclick="togglePanel('p127-h')">Suggerimento</button>
+        <button class="btn-work" onclick="togglePanel('p127-w')">Svolgimento</button>
+        <button class="btn-sol"  onclick="togglePanel('p127-s')">Soluzione</button>
+        <button class="btn-theory" onclick="togglePanel('p127-t')">Teoria</button>
+      </div>
+
+      <div class="panels">
+        <div class="panel" id="p127-h">
+          <h3>Suggerimento</h3>
+          <p>Osserva la parità: $x$ è dispari, $\sin x$ è dispari, quindi $x\sin x$ è <b>pari</b>.</p>
+          <p>Allora:
+            $$\int_{-a}^{a} f(x)\,dx = 2\int_0^{a} f(x)\,dx \quad \text{se } f \text{ è pari}.$$
+          </p>
+          <p>Su $[0,\pi/2]$ usa l’integrazione per parti.</p>
+        </div>
+
+        <div class="panel" id="p127-w">
+          <h3>Svolgimento (passo-passo)</h3>
+          <ol>
+            <li>
+              Parità:
+              $$f(x)=x\sin x \text{ è pari} \Rightarrow \int_{-\pi/2}^{\pi/2}x\sin x\,dx
+              =2\int_{0}^{\pi/2}x\sin x\,dx.$$
+            </li>
+            <li>
+              Parti su $\int x\sin x\,dx$: scegli
+              $$u=x \Rightarrow du=dx,\qquad dv=\sin x\,dx \Rightarrow v=-\cos x.$$
+              Formula: $\int u\,dv = uv-\int v\,du$.
+            </li>
+            <li>
+              Applica:
+              $$\int x\sin x\,dx = x(-\cos x)-\int(-\cos x)\,dx
+              =-x\cos x+\int \cos x\,dx
+              =-x\cos x+\sin x.$$
+            </li>
+            <li>
+              Valuta tra $0$ e $\pi/2$:
+              $$\left[-x\cos x+\sin x\right]_{0}^{\pi/2}
+              =\left( -\frac{\pi}{2}\cdot 0+1\right)-\left(0\cdot 1+0\right)=1.$$
+            </li>
+            <li>
+              Quindi l’integrale iniziale vale:
+              $$2\cdot 1=2.$$
+            </li>
+          </ol>
+
+          <div class="note">
+            Errori tipici: (1) dimenticare la simmetria e fare calcoli doppi; (2) sbagliare $v$ perché $\int \sin x dx = -\cos x$.
+          </div>
+        </div>
+
+        <div class="panel" id="p127-s">
+          <h3>Soluzione</h3>
+          <p>$$\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}} x\sin x\,dx=2.$$</p>
+        </div>
+
+        <div class="panel" id="p127-t">
+          <h3>Teoria (richiamo utile)</h3>
+          <ul>
+            <li><b>Pari/dispari</b>:
+              <ul>
+                <li>Se $f$ è pari: $\int_{-a}^{a}f(x)dx = 2\int_0^{a}f(x)dx$.</li>
+                <li>Se $f$ è dispari: $\int_{-a}^{a}f(x)dx = 0$.</li>
+              </ul>
+            </li>
+            <li><b>Integrazione per parti</b>:
+              $$\int u\,dv = uv-\int v\,du.$$
+              Utile per prodotti: polinomio $\times$ trigonometrica/esponenziale/logaritmo.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 140 -->
+    <section class="card">
+      <div class="row">
+        <div class="ex-id"><span class="badge">140</span> Integrale definito</div>
+        <div class="muted">Tecnica: sostituzione (traslazione) + sviluppo semplice</div>
+      </div>
+
+      <div class="statement">
+        $$\int_{-2}^{-1} x\,(x+2)^5\,dx$$
+      </div>
+
+      <div class="btnbar">
+        <button class="btn-hint" onclick="togglePanel('p140-h')">Suggerimento</button>
+        <button class="btn-work" onclick="togglePanel('p140-w')">Svolgimento</button>
+        <button class="btn-sol"  onclick="togglePanel('p140-s')">Soluzione</button>
+        <button class="btn-theory" onclick="togglePanel('p140-t')">Teoria</button>
+      </div>
+
+      <div class="panels">
+        <div class="panel" id="p140-h">
+          <h3>Suggerimento</h3>
+          <p>Metti $u=x+2$ per semplificare la potenza: allora $x=u-2$.</p>
+          <p>Così l’integrale diventa un polinomio in $u$.</p>
+        </div>
+
+        <div class="panel" id="p140-w">
+          <h3>Svolgimento (passo-passo)</h3>
+          <ol>
+            <li>
+              Sostituzione:
+              $$u=x+2 \Rightarrow x=u-2,\quad du=dx.$$
+            </li>
+            <li>
+              Estremi:
+              $$x=-2\Rightarrow u=0,\qquad x=-1\Rightarrow u=1.$$
+            </li>
+            <li>
+              Riscrivi:
+              $$\int_{-2}^{-1} x(x+2)^5dx=\int_{0}^{1}(u-2)u^5\,du
+              =\int_0^1 (u^6-2u^5)\,du.$$
+            </li>
+            <li>
+              Integra:
+              $$\int (u^6-2u^5)du=\frac{u^7}{7}-2\cdot\frac{u^6}{6}
+              =\frac{u^7}{7}-\frac{u^6}{3}.$$
+            </li>
+            <li>
+              Valuta in $0$ e $1$:
+              $$\left(\frac{1}{7}-\frac{1}{3}\right)-0=\frac{3-7}{21}=-\frac{4}{21}.$$
+            </li>
+          </ol>
+
+          <div class="note">
+            Errore tipico: dopo $u=x+2$ dimenticare che $x=u-2$ (serve sostituire anche il fattore $x$).
+          </div>
+        </div>
+
+        <div class="panel" id="p140-s">
+          <h3>Soluzione</h3>
+          <p>$$\int_{-2}^{-1} x\,(x+2)^5\,dx=-\frac{4}{21}.$$</p>
+        </div>
+
+        <div class="panel" id="p140-t">
+          <h3>Teoria (richiamo utile)</h3>
+          <ul>
+            <li>Quando c’è una potenza $(x+a)^n$, la sostituzione $u=x+a$ “raddrizza” l’espressione.</li>
+            <li>Attenzione: se nell’integrando compare anche $x$, va riscritto come $x=u-a$.</li>
+            <li>Con sostituzioni lineari $u=x+a$ si ha sempre $du=dx$ (nessun fattore).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 141 -->
+    <section class="card">
+      <div class="row">
+        <div class="ex-id"><span class="badge">141</span> Integrale definito</div>
+        <div class="muted">Tecnica: sostituzione $u=x-1$ + integrali di potenza</div>
+      </div>
+
+      <div class="statement">
+        $$\int_{-1}^{0}\frac{2x}{(x-1)^4}\,dx$$
+      </div>
+
+      <div class="btnbar">
+        <button class="btn-hint" onclick="togglePanel('p141-h')">Suggerimento</button>
+        <button class="btn-work" onclick="togglePanel('p141-w')">Svolgimento</button>
+        <button class="btn-sol"  onclick="togglePanel('p141-s')">Soluzione</button>
+        <button class="btn-theory" onclick="togglePanel('p141-t')">Teoria</button>
+      </div>
+
+      <div class="panels">
+        <div class="panel" id="p141-h">
+          <h3>Suggerimento</h3>
+          <p>Metti $u=x-1$ così il denominatore diventa $u^4$.</p>
+          <p>Ma allora anche $x$ va riscritto: $x=u+1$.</p>
+        </div>
+
+        <div class="panel" id="p141-w">
+          <h3>Svolgimento (passo-passo)</h3>
+          <ol>
+            <li>
+              Sostituzione:
+              $$u=x-1 \Rightarrow x=u+1,\quad du=dx.$$
+            </li>
+            <li>
+              Estremi:
+              $$x=-1\Rightarrow u=-2,\qquad x=0\Rightarrow u=-1.$$
+            </li>
+            <li>
+              Riscrivi:
+              $$\int_{-1}^{0}\frac{2x}{(x-1)^4}dx=\int_{-2}^{-1}\frac{2(u+1)}{u^4}du
+              =\int_{-2}^{-1}2\left(\frac{u}{u^4}+\frac{1}{u^4}\right)du.$$
+              $$=2\int_{-2}^{-1}\left(u^{-3}+u^{-4}\right)du.$$
+            </li>
+            <li>
+              Integra:
+              $$2\left(\frac{u^{-2}}{-2}+\frac{u^{-3}}{-3}\right)
+              =2\left(-\frac12 u^{-2}-\frac13 u^{-3}\right)
+              =-u^{-2}-\frac{2}{3}u^{-3}.$$
+            </li>
+            <li>
+              Valuta:
+              $$F(u)=-u^{-2}-\frac{2}{3}u^{-3}.$$
+              $$F(-1)=-1-\frac{2}{3}(-1)^{-3}=-1+\frac{2}{3}=-\frac{1}{3}.$$
+              $$F(-2)=-\frac{1}{4}-\frac{2}{3}\left(-\frac{1}{8}\right)=-\frac{1}{4}+\frac{1}{12}=-\frac{1}{6}.$$
+              Quindi:
+              $$F(-1)-F(-2)=-\frac{1}{3}-\left(-\frac{1}{6}\right)=-\frac{1}{6}.$$
+            </li>
+          </ol>
+
+          <div class="note">
+            Errori tipici: (1) dimenticare $x=u+1$; (2) sbagliare le potenze negative e i segni.
+          </div>
+        </div>
+
+        <div class="panel" id="p141-s">
+          <h3>Soluzione</h3>
+          <p>$$\int_{-1}^{0}\frac{2x}{(x-1)^4}\,dx=-\frac{1}{6}.$$</p>
+        </div>
+
+        <div class="panel" id="p141-t">
+          <h3>Teoria (richiamo utile)</h3>
+          <ul>
+            <li>Gestione di potenze negative: $u^{-k}=\dfrac{1}{u^k}$.</li>
+            <li>Regola potenze (di nuovo): $\int u^n du=\dfrac{u^{n+1}}{n+1}+C$ ($n\neq -1$).</li>
+            <li>Quando sostituisci $u=x-1$, tutto ciò che è “$x$” va riscritto in funzione di $u$.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 144 -->
+    <section class="card">
+      <div class="row">
+        <div class="ex-id"><span class="badge">144</span> Integrale definito</div>
+        <div class="muted">Tecnica: sostituzione lineare sotto radice</div>
+      </div>
+
+      <div class="statement">
+        $$\int_{-3}^{0}\frac{1}{\sqrt{3x+25}}\,dx$$
+      </div>
+
+      <div class="btnbar">
+        <button class="btn-hint" onclick="togglePanel('p144-h')">Suggerimento</button>
+        <button class="btn-work" onclick="togglePanel('p144-w')">Svolgimento</button>
+        <button class="btn-sol"  onclick="togglePanel('p144-s')">Soluzione</button>
+        <button class="btn-theory" onclick="togglePanel('p144-t')">Teoria</button>
+      </div>
+
+      <div class="panels">
+        <div class="panel" id="p144-h">
+          <h3>Suggerimento</h3>
+          <p>Sotto radice c’è un’espressione lineare: metti $u=3x+25$, così la radice diventa $\sqrt{u}$.</p>
+          <p>Ricorda: $$\int u^{-1/2}du = 2u^{1/2}+C.$$</p>
+        </div>
+
+        <div class="panel" id="p144-w">
+          <h3>Svolgimento (passo-passo)</h3>
+          <ol>
+            <li>
+              Sostituzione:
+              $$u=3x+25,\qquad du=3dx \Rightarrow dx=\frac{du}{3}.$$
+            </li>
+            <li>
+              Estremi:
+              $$x=-3\Rightarrow u=16,\qquad x=0\Rightarrow u=25.$$
+            </li>
+            <li>
+              Riscrivi:
+              $$\int_{-3}^{0}\frac{1}{\sqrt{3x+25}}dx
+              =\int_{16}^{25}\frac{1}{\sqrt{u}}\cdot\frac{du}{3}
+              =\frac13\int_{16}^{25}u^{-1/2}du.$$
+            </li>
+            <li>
+              Integra e valuta:
+              $$\frac13\left[2u^{1/2}\right]_{16}^{25}=\frac{2}{3}\left(\sqrt{25}-\sqrt{16}\right)
+              =\frac{2}{3}(5-4)=\frac{2}{3}.$$
+            </li>
+          </ol>
+
+          <div class="note">
+            Errore tipico: dimenticare il fattore $\frac{1}{3}$ perché $du=3dx$.
+          </div>
+        </div>
+
+        <div class="panel" id="p144-s">
+          <h3>Soluzione</h3>
+          <p>$$\int_{-3}^{0}\frac{1}{\sqrt{3x+25}}\,dx=\frac{2}{3}.$$</p>
+        </div>
+
+        <div class="panel" id="p144-t">
+          <h3>Teoria (richiamo utile)</h3>
+          <ul>
+            <li>Radici come potenze: $\sqrt{u}=u^{1/2}$, quindi $\dfrac{1}{\sqrt{u}}=u^{-1/2}$.</li>
+            <li>Se sotto radice c’è $ax+b$, usa $u=ax+b$ (sostituzione lineare).</li>
+            <li>Controllo dominio: qui $3x+25$ tra $16$ e $25$, quindi sempre positivo (radice ok).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+<!-- 278 -->
+<section class="card">
+  <div class="row">
+    <div class="ex-id"><span class="badge">278</span> Area tra due grafici (lettura dal grafico)</div>
+    <div class="muted">Tecnica: area tra curve = integrale della differenza (sopra − sotto)</div>
+  </div>
+
+  <div class="statement">
+    <p>Calcola l’area della superficie colorata in figura tra:</p>
+    <p>$$y=x+2 \qquad \text{e} \qquad y=3x^2-2x-4.$$</p>
+
+    <div class="figure">
+      <img src="278.png" alt="Esercizio 278 - grafico area tra retta e parabola">
+      <div class="cap">Figura (file <b>278.png</b>)</div>
+    </div>
+  </div>
+
+  <div class="btnbar">
+    <button class="btn-hint" onclick="togglePanel('p278-h')">Suggerimento</button>
+    <button class="btn-work" onclick="togglePanel('p278-w')">Svolgimento</button>
+    <button class="btn-sol"  onclick="togglePanel('p278-s')">Soluzione</button>
+    <button class="btn-theory" onclick="togglePanel('p278-t')">Teoria</button>
+  </div>
+
+  <div class="panels">
+    <div class="panel" id="p278-h">
+      <h3>Suggerimento</h3>
+      <p>Per l’area tra due curve, trovi prima i <b>punti di intersezione</b> risolvendo:</p>
+      <p>$$x+2 = 3x^2-2x-4.$$</p>
+      <p>Poi fai l’integrale della differenza <b>(curva sopra − curva sotto)</b> tra quelle ascisse.</p>
+    </div>
+
+    <div class="panel" id="p278-w">
+      <h3>Svolgimento (passo-passo)</h3>
+      <ol>
+        <li>
+          Troviamo le intersezioni:
+          $$x+2 = 3x^2-2x-4 \;\Rightarrow\; 3x^2-3x-6=0.$$
+          Dividiamo per 3:
+          $$x^2-x-2=0=(x-2)(x+1).$$
+          Quindi:
+          $$x=-1 \quad \text{oppure}\quad x=2.$$
+        </li>
+        <li>
+          Capire chi sta sopra: scegli un punto tra $-1$ e $2$, ad es. $x=0$:
+          $$y_{\text{retta}}=0+2=2,\qquad y_{\text{parabola}}=3\cdot0-0-4=-4.$$
+          Quindi la retta è <b>sopra</b> la parabola nell’intervallo.
+        </li>
+        <li>
+          Impostiamo l’area:
+          $$A=\int_{-1}^{2}\Big[(x+2)-(3x^2-2x-4)\Big]dx.$$
+          Semplifichiamo l’integrando:
+          $$ (x+2)-(3x^2-2x-4)= -3x^2+3x+6.$$
+          Quindi:
+          $$A=\int_{-1}^{2}(-3x^2+3x+6)\,dx.$$
+        </li>
+        <li>
+          Calcoliamo la primitiva:
+          $$\int(-3x^2+3x+6)dx=-x^3+\frac{3}{2}x^2+6x.$$
+        </li>
+        <li>
+          Valutazione agli estremi:
+          $$A=\left[-x^3+\frac{3}{2}x^2+6x\right]_{-1}^{2}.$$
+          A $x=2$:
+          $$-8+\frac{3}{2}\cdot4+12=-8+6+12=10.$$
+          A $x=-1$:
+          $$-(-1)^3+\frac{3}{2}(-1)^2+6(-1)=1+\frac{3}{2}-6=-\frac{7}{2}.$$
+          Quindi:
+          $$A=10-\left(-\frac{7}{2}\right)=\frac{27}{2}.$$
+        </li>
+      </ol>
+
+      <div class="note">
+        Errori tipici: (1) sbagliare l’ordine “sopra − sotto” (l’area deve venire positiva); (2) dimenticare di trovare entrambe le intersezioni.
+      </div>
+    </div>
+
+    <div class="panel" id="p278-s">
+      <h3>Soluzione</h3>
+      <p>$$A=\frac{27}{2}.$$</p>
+    </div>
+
+    <div class="panel" id="p278-t">
+      <h3>Teoria (richiamo utile)</h3>
+      <ul>
+        <li>Area tra curve su $[a,b]$:
+          $$A=\int_a^b \big(f(x)-g(x)\big)\,dx \quad \text{con } f(x)\ge g(x).$$
+        </li>
+        <li>Prima si trovano gli estremi $a,b$ risolvendo $f(x)=g(x)$ (intersezioni).</li>
+        <li>Se le curve si incrociano più volte, l’area totale è la somma delle aree dei vari tratti (eventualmente con valore assoluto).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 276 -->
+<section class="card">
+  <div class="row">
+    <div class="ex-id"><span class="badge">276</span> Area nel primo quadrante</div>
+    <div class="muted">Tecnica: area tra retta orizzontale e parabola, con vincolo “primo quadrante”</div>
+  </div>
+
+  <div class="statement">
+    $$\text{Calcola l’area della regione delimitata da } y=x^2-2x+2 \text{ e } y=5 \text{ nel primo quadrante.}$$
+  </div>
+
+  <div class="btnbar">
+    <button class="btn-hint" onclick="togglePanel('p276-h')">Suggerimento</button>
+    <button class="btn-work" onclick="togglePanel('p276-w')">Svolgimento</button>
+    <button class="btn-sol"  onclick="togglePanel('p276-s')">Soluzione</button>
+    <button class="btn-theory" onclick="togglePanel('p276-t')">Teoria</button>
+  </div>
+
+  <div class="panels">
+    <div class="panel" id="p276-h">
+      <h3>Suggerimento</h3>
+      <p>Interseca la parabola con la retta $y=5$ per trovare il punto nel primo quadrante.</p>
+      <p>Poi usa il fatto che “nel primo quadrante” include $x\ge 0$, quindi il tratto chiuso si ottiene da $x=0$ fino all’intersezione positiva.</p>
+    </div>
+
+    <div class="panel" id="p276-w">
+      <h3>Svolgimento (passo-passo)</h3>
+      <ol>
+        <li>
+          Intersezione con $y=5$:
+          $$x^2-2x+2=5 \Rightarrow x^2-2x-3=0.$$
+          Fattorizzo:
+          $$(x-3)(x+1)=0 \Rightarrow x=3 \text{ oppure } x=-1.$$
+          Nel primo quadrante prendiamo $x=3$ (positivo).
+        </li>
+        <li>
+          Nel primo quadrante consideriamo $x\ge 0$, quindi la regione è compresa tra:
+          <ul>
+            <li>sopra: $y=5$</li>
+            <li>sotto: $y=x^2-2x+2$</li>
+            <li>a sinistra: l’asse $y$ (cioè $x=0$)</li>
+            <li>a destra: $x=3$ (punto d’intersezione)</li>
+          </ul>
+        </li>
+        <li>
+          Area:
+          $$A=\int_{0}^{3}\Big[5-(x^2-2x+2)\Big]dx=\int_{0}^{3}(3 -x^2+2x)\,dx.$$
+        </li>
+        <li>
+          Primitiva:
+          $$\int(3 -x^2+2x)\,dx = 3x-\frac{x^3}{3}+x^2.$$
+        </li>
+        <li>
+          Valutazione:
+          $$A=\left[3x-\frac{x^3}{3}+x^2\right]_0^3
+          =\left(9-\frac{27}{3}+9\right)-0=(9-9+9)=9.$$
+        </li>
+      </ol>
+
+      <div class="note">
+        Errore tipico: usare l’intervallo $[-1,3]$ (che darebbe l’area totale tra le curve) ma qui “nel primo quadrante” impone $x\ge 0$ → quindi da $0$ a $3$.
+      </div>
+    </div>
+
+    <div class="panel" id="p276-s">
+      <h3>Soluzione</h3>
+      <p>$$A=9.$$</p>
+    </div>
+
+    <div class="panel" id="p276-t">
+      <h3>Teoria (richiamo utile)</h3>
+      <ul>
+        <li>“Primo quadrante” significa: $$x\ge 0,\; y\ge 0.$$</li>
+        <li>Quando una regione è descritta “nel primo quadrante”, spesso una parte del bordo è l’asse $y$ (cioè $x=0$) o l’asse $x$ (cioè $y=0$), anche se non viene esplicitato.</li>
+        <li>Area tra $y=\text{alto}$ e $y=\text{basso}$:
+          $$A=\int_a^b\big(y_{\text{alto}}-y_{\text{basso}}\big)dx.$$
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 165 -->
+<section class="card">
+  <div class="row">
+    <div class="ex-id"><span class="badge">165</span> Teorema del valor medio (integrale)</div>
+    <div class="muted">Tecnica: valore medio su [a,b] e punto z con f(z)=f̄</div>
+  </div>
+
+  <div class="statement">
+    <p>Data la funzione:</p>
+    $$f(x)=4-x^2 \quad \text{su }[1,2].$$
+    <p>Trova il <b>valore medio</b> $f_m$ di $f$ nell’intervallo e un punto $z\in[1,2]$ tale che $f(z)=f_m$.</p>
+  </div>
+
+  <div class="btnbar">
+    <button class="btn-hint" onclick="togglePanel('p165-h')">Suggerimento</button>
+    <button class="btn-work" onclick="togglePanel('p165-w')">Svolgimento</button>
+    <button class="btn-sol"  onclick="togglePanel('p165-s')">Soluzione</button>
+    <button class="btn-theory" onclick="togglePanel('p165-t')">Teoria</button>
+  </div>
+
+  <div class="panels">
+    <div class="panel" id="p165-h">
+      <h3>Suggerimento</h3>
+      <p>Valore medio su $[a,b]$:</p>
+      <p>$$f_m=\frac{1}{b-a}\int_a^b f(x)\,dx.$$</p>
+      <p>Poi risolvi $f(z)=f_m$ nell’intervallo.</p>
+    </div>
+
+    <div class="panel" id="p165-w">
+      <h3>Svolgimento (passo-passo)</h3>
+      <ol>
+        <li>
+          Valore medio:
+          $$f_m=\frac{1}{2-1}\int_{1}^{2}(4-x^2)\,dx=\int_{1}^{2}(4-x^2)\,dx.$$
+        </li>
+        <li>
+          Primitiva:
+          $$\int(4-x^2)dx=4x-\frac{x^3}{3}.$$
+        </li>
+        <li>
+          Valutazione:
+          $$\int_{1}^{2}(4-x^2)\,dx=\left[4x-\frac{x^3}{3}\right]_{1}^{2}
+          =\left(8-\frac{8}{3}\right)-\left(4-\frac{1}{3}\right).$$
+          $$=\frac{16}{3}-\frac{11}{3}=\frac{5}{3}.$$
+          Quindi:
+          $$f_m=\frac{5}{3}.$$
+        </li>
+        <li>
+          Troviamo $z$:
+          $$f(z)=4-z^2=\frac{5}{3}\Rightarrow z^2=4-\frac{5}{3}=\frac{7}{3}.$$
+          Nell’intervallo $[1,2]$ prendiamo la radice positiva:
+          $$z=\sqrt{\frac{7}{3}}.$$
+        </li>
+      </ol>
+
+      <div class="note">
+        Errore tipico: dimenticare il fattore $\frac{1}{b-a}$ (qui vale 1, ma in generale no!).
+      </div>
+    </div>
+
+    <div class="panel" id="p165-s">
+      <h3>Soluzione</h3>
+      <p>$$f_m=\frac{5}{3},\qquad z=\sqrt{\frac{7}{3}}.$$</p>
+    </div>
+
+    <div class="panel" id="p165-t">
+      <h3>Teoria (richiamo utile)</h3>
+      <ul>
+        <li><b>Valore medio</b> di $f$ su $[a,b]$:
+          $$f_m=\frac{1}{b-a}\int_a^b f(x)\,dx.$$
+        </li>
+        <li><b>Teorema del valor medio per gli integrali</b> (se $f$ è continua): esiste $z\in(a,b)$ tale che
+          $$\int_a^b f(x)\,dx = f(z)\,(b-a) \quad\Rightarrow\quad f(z)=f_m.$$
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 166 -->
+<section class="card">
+  <div class="row">
+    <div class="ex-id"><span class="badge">166</span> Teorema del valor medio (integrale)</div>
+    <div class="muted">Tecnica: valore medio + risoluzione di un’equazione con radice</div>
+  </div>
+
+  <div class="statement">
+    <p>Data la funzione:</p>
+    $$f(x)=\sqrt{x}+1 \quad \text{su }[0,1].$$
+    <p>Trova il <b>valore medio</b> $f_m$ di $f$ nell’intervallo e un punto $z\in[0,1]$ tale che $f(z)=f_m$.</p>
+  </div>
+
+  <div class="btnbar">
+    <button class="btn-hint" onclick="togglePanel('p166-h')">Suggerimento</button>
+    <button class="btn-work" onclick="togglePanel('p166-w')">Svolgimento</button>
+    <button class="btn-sol"  onclick="togglePanel('p166-s')">Soluzione</button>
+    <button class="btn-theory" onclick="togglePanel('p166-t')">Teoria</button>
+  </div>
+
+  <div class="panels">
+    <div class="panel" id="p166-h">
+      <h3>Suggerimento</h3>
+      <p>Usa:</p>
+      <p>$$f_m=\frac{1}{b-a}\int_a^b f(x)\,dx.$$</p>
+      <p>Ricorda: $$\int \sqrt{x}\,dx=\int x^{1/2}dx=\frac{2}{3}x^{3/2}+C.$$</p>
+    </div>
+
+    <div class="panel" id="p166-w">
+      <h3>Svolgimento (passo-passo)</h3>
+      <ol>
+        <li>
+          Valore medio su $[0,1]$ (qui $b-a=1$):
+          $$f_m=\int_0^1(\sqrt{x}+1)\,dx.$$
+        </li>
+        <li>
+          Primitive:
+          $$\int \sqrt{x}\,dx=\frac{2}{3}x^{3/2},\qquad \int 1\,dx=x.$$
+          Quindi:
+          $$\int(\sqrt{x}+1)dx=\frac{2}{3}x^{3/2}+x.$$
+        </li>
+        <li>
+          Valutazione:
+          $$\int_0^1(\sqrt{x}+1)dx=\left[\frac{2}{3}x^{3/2}+x\right]_0^1=\frac{2}{3}+1=\frac{5}{3}.$$
+          Quindi:
+          $$f_m=\frac{5}{3}.$$
+        </li>
+        <li>
+          Troviamo $z$:
+          $$f(z)=\sqrt{z}+1=\frac{5}{3}\Rightarrow \sqrt{z}=\frac{2}{3}\Rightarrow z=\frac{4}{9}.$$
+          Ed è effettivamente in $[0,1]$.
+        </li>
+      </ol>
+
+      <div class="note">
+        Errore tipico: dopo $\sqrt{z}=\frac{2}{3}$ dimenticare di elevare al quadrato correttamente (si ottiene $z=\frac{4}{9}$).
+      </div>
+    </div>
+
+    <div class="panel" id="p166-s">
+      <h3>Soluzione</h3>
+      <p>$$f_m=\frac{5}{3},\qquad z=\frac{4}{9}.$$</p>
+    </div>
+
+    <div class="panel" id="p166-t">
+      <h3>Teoria (richiamo utile)</h3>
+      <ul>
+        <li>Valore medio: $$f_m=\frac{1}{b-a}\int_a^b f(x)\,dx.$$</li>
+        <li>Per funzioni continue, esiste sempre almeno un $z$ tale che $f(z)=f_m$ (interpretazione: altezza del “rettangolo equivalente” alla stessa area sotto il grafico).</li>
+        <li>Potenza frazionaria: $\sqrt{x}=x^{1/2}$, quindi:
+          $$\int x^{1/2}dx=\frac{x^{3/2}}{3/2}=\frac{2}{3}x^{3/2}.$$
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+  </main>
+
+  <div class="footer">
+    <div class="pill"><b>Consiglio didattico</b>: prima di calcolare, chiedi “che forma riconosco?”</div>
+    <div class="pill">$\frac{f'}{f}\to \ln|f|$</div>
+    <div class="pill">$(g(x))^n$ con $g'(x)$ vicino $\to$ sostituzione</div>
+    <div class="pill">Prodotto con trigonometria $\to$ parti</div>
+    <p style="margin-top:12px;">
+      Se vuoi, posso aggiungere: (1) un mini-quiz finale con autovalutazione,
+      (2) una sezione “errori frequenti” con esempi sbagliati da correggere,
+      (3) un timer per esercizio e un contatore di tentativi.
+    </p>
+  </div>
+
+</body>
+</html>
